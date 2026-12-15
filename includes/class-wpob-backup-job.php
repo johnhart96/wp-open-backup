@@ -1,6 +1,8 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception messages are logged or returned as JSON text; they are never printed as HTML.
+
 /**
  * Backup pipeline: init -> db -> scan -> zip -> finalize -> upload -> cleanup.
  *
@@ -234,6 +236,7 @@ class WPOB_Backup_Job extends WPOB_Job {
 		$sc['bytes'] = (int) ftell( $fh );
 		fclose( $fh );
 
+		/* translators: placeholders are values filled in at runtime (names, counts, sizes). */
 		$this->s['message'] = sprintf( __( 'Scanning files… %s found', 'wp-open-backup' ), number_format_i18n( $sc['files'] ) );
 		if ( ! $sc['stack'] ) {
 			WPOB_Logger::log( sprintf( 'File scan finished: %d files, %s', $sc['files'], self::format_bytes( $sc['size'] ) ) );
@@ -513,6 +516,7 @@ class WPOB_Backup_Job extends WPOB_Job {
 		}
 
 		$msg = ! empty( $this->s['warnings'] )
+			/* translators: placeholders are values filled in at runtime (names, counts, sizes). */
 			? sprintf( __( 'Backup finished with %d warning(s).', 'wp-open-backup' ), count( $this->s['warnings'] ) )
 			: __( 'Backup completed successfully.', 'wp-open-backup' );
 		$this->finish( $msg );

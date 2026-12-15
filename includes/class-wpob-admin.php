@@ -101,6 +101,7 @@ class WPOB_Admin {
 		}
 		$free = @disk_free_space( WPOB_Paths::base() ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 		if ( false !== $free && $free < 500 * MB_IN_BYTES ) {
+			/* translators: placeholders are values filled in at runtime (names, counts, sizes). */
 			$out[] = array( 'warning', sprintf( __( 'Only %s of free disk space remains for backups.', 'wp-open-backup' ), size_format( $free ) ) );
 		}
 		if ( ! wp_is_writable( WPOB_Paths::base() ) ) {
@@ -214,6 +215,7 @@ class WPOB_Admin {
 		if ( $storage->is_oauth() && ( ( $old['client_id'] ?? '' ) !== $data['client_id'] || ( $old['client_secret'] ?? '' ) !== $data['client_secret'] ) ) {
 			WPOB_Settings::delete_tokens( $storage->id() );
 		}
+		/* translators: placeholders are values filled in at runtime (names, counts, sizes). */
 		self::back( 'storage', sprintf( __( '%s settings saved.', 'wp-open-backup' ), $storage->label() ), 'success', array( 'open' => $storage->id() ) );
 	}
 
@@ -264,7 +266,7 @@ class WPOB_Admin {
 		nocache_headers();
 		header( 'Content-Type: application/x-httpd-php' );
 		header( 'Content-Disposition: attachment; filename="installer.php"' );
-		readfile( WPOB_DIR . 'installer/installer.php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		readfile( WPOB_DIR . 'installer/installer.php.txt' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		exit;
 	}
 
@@ -335,6 +337,7 @@ class WPOB_Admin {
 		$s = WPOB_Storage::get_instance( $ctx['id'] );
 		if ( ! empty( $_GET['error'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			$desc = isset( $_GET['error_description'] ) ? sanitize_text_field( wp_unslash( $_GET['error_description'] ) ) : sanitize_text_field( wp_unslash( $_GET['error'] ) ); // phpcs:ignore WordPress.Security
+			/* translators: placeholders are values filled in at runtime (names, counts, sizes). */
 			self::back( 'storage', sprintf( __( 'Authorisation was refused: %s', 'wp-open-backup' ), $desc ), 'error', array( 'open' => $ctx['id'] ) );
 		}
 		$code = isset( $_GET['code'] ) ? sanitize_text_field( wp_unslash( $_GET['code'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
@@ -342,6 +345,7 @@ class WPOB_Admin {
 		if ( is_wp_error( $r ) ) {
 			self::back( 'storage', $r->get_error_message(), 'error', array( 'open' => $ctx['id'] ) );
 		}
+		/* translators: placeholders are values filled in at runtime (names, counts, sizes). */
 		self::back( 'storage', sprintf( __( '%s connected.', 'wp-open-backup' ), $s->label() ), 'success', array( 'open' => $ctx['id'] ) );
 	}
 

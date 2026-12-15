@@ -21,12 +21,8 @@ STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/$SLUG" dist
 
-# Only runtime files ship; dev files stay out.
-rsync -a --delete \
-	--exclude '.git' --exclude '.gitignore' --exclude '.DS_Store' \
-	--exclude 'dist' --exclude 'build.sh' --exclude 'node_modules' \
-	--exclude '*.zip' --exclude '*.log' \
-	./ "$STAGE/$SLUG/"
+# Only runtime files ship; .distignore lists what stays out (shared with the WordPress.org deploy workflow).
+rsync -a --delete --exclude-from=.distignore ./ "$STAGE/$SLUG/"
 
 OUT="dist/$SLUG-$VERSION.zip"
 rm -f "$OUT"

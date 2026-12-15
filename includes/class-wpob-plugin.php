@@ -16,8 +16,6 @@ class WPOB_Plugin {
 	}
 
 	private function __construct() {
-		load_plugin_textdomain( 'wp-open-backup', false, dirname( plugin_basename( WPOB_FILE ) ) . '/languages' );
-
 		WPOB_Scheduler::init();
 		WPOB_Ajax::init();
 

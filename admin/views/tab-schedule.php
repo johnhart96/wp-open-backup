@@ -19,7 +19,7 @@ $days  = array( 1 => __( 'Monday', 'wp-open-backup' ), 2 => __( 'Tuesday', 'wp-o
 			<tr><th><?php esc_html_e( 'Enable schedule', 'wp-open-backup' ); ?></th>
 				<td><label><input type="checkbox" name="schedule_enabled" value="1" <?php checked( $s['schedule_enabled'] ); ?>> <?php esc_html_e( 'Run backups automatically', 'wp-open-backup' ); ?></label>
 				<?php if ( $s['schedule_enabled'] && $next ) : ?>
-					<p class="description"><?php echo esc_html( sprintf( __( 'Next run: %s', 'wp-open-backup' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $next ) ) ); ?></p>
+					<p class="description"><?php echo esc_html( sprintf( /* translators: %s: date and time of the next scheduled backup */ __( 'Next run: %s', 'wp-open-backup' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $next ) ) ); ?></p>
 				<?php endif; ?></td></tr>
 			<tr><th><label for="wpob-freq"><?php esc_html_e( 'Frequency', 'wp-open-backup' ); ?></label></th>
 				<td><select name="schedule_frequency" id="wpob-freq">
@@ -30,7 +30,7 @@ $days  = array( 1 => __( 'Monday', 'wp-open-backup' ), 2 => __( 'Tuesday', 'wp-o
 					?>
 				</select></td></tr>
 			<tr><th><label for="wpob-time"><?php esc_html_e( 'Time of day', 'wp-open-backup' ); ?></label></th>
-				<td><input type="time" name="schedule_time" id="wpob-time" value="<?php echo esc_attr( $s['schedule_time'] ); ?>"> <span class="description"><?php echo esc_html( sprintf( __( 'Site time zone: %s', 'wp-open-backup' ), wp_timezone_string() ) ); ?></span></td></tr>
+				<td><input type="time" name="schedule_time" id="wpob-time" value="<?php echo esc_attr( $s['schedule_time'] ); ?>"> <span class="description"><?php echo esc_html( sprintf( /* translators: %s: site time zone */ __( 'Site time zone: %s', 'wp-open-backup' ), wp_timezone_string() ) ); ?></span></td></tr>
 			<tr><th><label for="wpob-wd"><?php esc_html_e( 'Day of week', 'wp-open-backup' ); ?></label></th>
 				<td><select name="schedule_weekday" id="wpob-wd">
 					<?php foreach ( $days as $k => $l ) {

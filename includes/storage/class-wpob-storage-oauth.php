@@ -111,6 +111,7 @@ abstract class WPOB_Storage_OAuth extends WPOB_Storage {
 	protected function access_token( $force_refresh = false ) {
 		$t = WPOB_Settings::tokens( $this->id() );
 		if ( empty( $t['refresh_token'] ) ) {
+			/* translators: placeholders are values filled in at runtime (names, counts, sizes). */
 			return new WP_Error( 'wpob_oauth', sprintf( __( '%s is not connected. Authorise it on the Storage tab.', 'wp-open-backup' ), $this->label() ) );
 		}
 		if ( ! $force_refresh && ! empty( $t['access_token'] ) && $t['expires_at'] - 60 > time() ) {

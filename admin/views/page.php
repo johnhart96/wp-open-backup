@@ -24,4 +24,9 @@ $type = isset( $_GET['wpob_type'] ) && 'error' === $_GET['wpob_type'] ? 'error' 
 	<div class="wpob-body">
 		<?php include WPOB_DIR . 'admin/views/tab-' . $tab . '.php'; ?>
 	</div>
+
+	<p class="wpob-footer">
+		<?php esc_html_e( 'Free and open source (GPL-2.0-or-later). No ads, no upsells, no paid version, no tracking.', 'wp-open-backup' ); ?>
+		<a href="https://github.com/johnhart96/wp-open-backup" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Source code, issues and contributions on GitHub', 'wp-open-backup' ); ?></a>
+	</p>
 </div>

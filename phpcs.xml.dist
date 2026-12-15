@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<ruleset name="WP Open Backup">
+	<description>Security, database and i18n checks (the issues the WordPress.org review looks at).</description>
+	<file>.</file>
+	<exclude-pattern>dist/*</exclude-pattern>
+	<exclude-pattern>installer/*</exclude-pattern>
+	<exclude-pattern>vendor/*</exclude-pattern>
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<config name="minimum_wp_version" value="5.9"/>
+	<config name="testVersion" value="7.4-"/>
+	<rule ref="WordPress.Security"/>
+	<rule ref="WordPress.DB.PreparedSQL"/>
+	<rule ref="WordPress.DB.PreparedSQLPlaceholders"/>
+	<rule ref="WordPress.WP.I18n">
+		<properties><property name="text_domain" type="array"><element value="wp-open-backup"/></property></properties>
+	</rule>
+	<rule ref="WordPress.PHP.DontExtract"/>
+</ruleset>

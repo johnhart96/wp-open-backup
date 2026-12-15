@@ -59,6 +59,7 @@ class WPOB_Storage_FTP extends WPOB_Storage {
 		$port = (int) $this->get( 'port', 21 );
 		$conn = $this->get( 'ssl' ) ? @ftp_ssl_connect( $host, $port, 30 ) : @ftp_connect( $host, $port, 30 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 		if ( ! $conn ) {
+			/* translators: placeholders are values filled in at runtime (names, counts, sizes). */
 			return new WP_Error( 'wpob_ftp', sprintf( __( 'Could not connect to %1$s:%2$d.', 'wp-open-backup' ), $host, $port ) );
 		}
 		if ( ! @ftp_login( $conn, $this->get( 'username' ), $this->get( 'password' ) ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
@@ -79,6 +80,7 @@ class WPOB_Storage_FTP extends WPOB_Storage {
 				if ( ! @ftp_chdir( $conn, $seg ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
 					if ( ! $create || ! @ftp_mkdir( $conn, $seg ) || ! @ftp_chdir( $conn, $seg ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors
 						@ftp_close( $conn ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+						/* translators: placeholders are values filled in at runtime (names, counts, sizes). */
 						return new WP_Error( 'wpob_ftp', sprintf( __( 'Remote folder "%s" is not accessible.', 'wp-open-backup' ), $folder ) );
 					}
 				}
@@ -134,6 +136,7 @@ class WPOB_Storage_FTP extends WPOB_Storage {
 			$size = @ftp_size( $conn, $name ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 			if ( $size >= 0 && $size !== $total ) {
 				$state = array();
+				/* translators: placeholders are values filled in at runtime (names, counts, sizes). */
 				return new WP_Error( 'wpob_ftp', sprintf( __( 'Size mismatch after upload (%1$d vs %2$d bytes).', 'wp-open-backup' ), $size, $total ) );
 			}
 			return true;

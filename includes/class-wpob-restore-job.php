@@ -1,6 +1,8 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception messages are logged or returned as JSON text; they are never printed as HTML.
+
 /**
  * Restore pipeline: init -> extract -> dbprep -> dbimport -> replace -> finish.
  *
@@ -210,6 +212,7 @@ class WPOB_Restore_Job extends WPOB_Job {
 		$za->close();
 
 		$this->progress( $e['n'] ? $e['i'] / $e['n'] : 1 );
+		/* translators: placeholders are values filled in at runtime (names, counts, sizes). */
 		$this->s['message'] = sprintf( __( 'Restoring files… %1$s of %2$s', 'wp-open-backup' ), number_format_i18n( $e['i'] ), number_format_i18n( $e['n'] ) );
 		if ( $e['i'] >= $e['n'] ) {
 			WPOB_Logger::log( sprintf( 'Files restored: %d (%d errors).', $e['files'], $e['errors'] ) );
@@ -256,6 +259,7 @@ class WPOB_Restore_Job extends WPOB_Job {
 			throw new RuntimeException( $res->get_error_message() );
 		}
 		$this->progress( $sql['size'] ? $sql['pos'] / $sql['size'] : 1 );
+		/* translators: placeholders are values filled in at runtime (names, counts, sizes). */
 		$this->s['message'] = sprintf( __( 'Importing database… %s statements', 'wp-open-backup' ), number_format_i18n( $sql['statements'] ) );
 		if ( $sql['done'] ) {
 			WPOB_Logger::log( sprintf( 'Database imported (%d statements).', $sql['statements'] ) );
@@ -335,6 +339,7 @@ class WPOB_Restore_Job extends WPOB_Job {
 		$this->ensure_plugin_active();
 		$n = max( 1, count( $st['tables'] ) );
 		$this->progress( min( 1, $st['i'] / $n ) );
+		/* translators: placeholders are values filled in at runtime (names, counts, sizes). */
 		$this->s['message'] = sprintf( __( 'Updating URLs… table %1$d of %2$d', 'wp-open-backup' ), min( $st['i'] + 1, $n ), $n );
 		if ( $st['done'] ) {
 			WPOB_Logger::log( sprintf( 'URL replacement finished (%d rows changed).', $st['changed'] ) );

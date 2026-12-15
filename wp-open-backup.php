@@ -1,16 +1,16 @@
 <?php
 /**
  * Plugin Name:       WP Open Backup
- * Plugin URI:        https://github.com/wp-open-backup/wp-open-backup
+ * Plugin URI:        https://github.com/johnhart96/wp-open-backup
  * Description:       Open-source backup, restore and migration plugin. Full-site or database-only backups, scheduled runs, a standalone migration installer, and cloud storage on OneDrive, Google Drive, Dropbox, SharePoint, Nextcloud and FTP/FTPS.
  * Version:           1.0.0
  * Requires at least: 5.9
  * Requires PHP:      7.4
  * Author:            John Hart
+ * Author URI:        https://github.com/johnhart96
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       wp-open-backup
- * Domain Path:       /languages
  */
 
 defined( 'ABSPATH' ) || exit;

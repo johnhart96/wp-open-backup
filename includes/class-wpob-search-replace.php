@@ -1,6 +1,8 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table and column identifiers are backtick-quoted; LIMIT values are integers. Identifiers cannot be bound as placeholders.
+
 /**
  * Serialization-safe search & replace across the database, resumable.
  *

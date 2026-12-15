@@ -1,0 +1,18 @@
+name: Deploy to WordPress.org
+# Runs when a GitHub release is published. Needs repository secrets
+# SVN_USERNAME and SVN_PASSWORD (your wordpress.org login). Disabled until the
+# plugin has been approved and the secrets exist.
+on:
+  release:
+    types: [published]
+jobs:
+  deploy:
+    if: ${{ vars.WPORG_DEPLOY == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: wp-open-backup

@@ -1,5 +1,9 @@
 # WP Open Backup
 
+> ### Free. Open source. No catches.
+> No paid version, no "Pro" upsell, no locked features, no ads, no banners, no nag notices, no telemetry, no account.
+> Every feature works for everyone, and contributions that change that won't be merged.
+
 Open-source backup, restore and migration plugin for WordPress (GPL-2.0-or-later).
 A Duplicator-style feature set with cloud destinations built in:
 
@@ -46,13 +50,20 @@ step-by-step instructions and shows the exact redirect URI
 3. Create an empty database, open `https://new-site/installer.php`, fill in the form.
 4. Delete the installer and archive when prompted.
 
+## Releasing
+
+1. Bump the version in `wp-open-backup.php` (header **and** `WPOB_VERSION`) and `readme.txt` (Stable tag + changelog).
+2. `git tag v1.0.1 && git push --tags`: the *Release* workflow builds the zip and attaches it to a GitHub release.
+3. WordPress.org: after the plugin is approved, set repo variable `WPORG_DEPLOY=true` and secrets `SVN_USERNAME` / `SVN_PASSWORD`;
+   publishing a GitHub release then deploys to the directory. Directory images (icon, banner, screenshots) go in `.wordpress-org/`.
+
 ## Layout
 
 ```
 wp-open-backup.php      bootstrap + autoloader
 includes/               engine (jobs, zip writer, db dump/import, search-replace, scheduler, admin, ajax)
 includes/storage/       one class per destination (+ OAuth and Microsoft Graph bases)
-installer/installer.php standalone migration installer
+installer/installer.php.txt standalone migration installer (served as installer.php on download; kept as .txt so it isn't web-executable inside the plugin)
 admin/views, assets/    UI
 ```
 

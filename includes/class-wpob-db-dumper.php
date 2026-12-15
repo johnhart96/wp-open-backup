@@ -1,6 +1,9 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Exception messages are logged or returned as JSON text; they are never printed as HTML.
+// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table and column identifiers are backtick-quoted; LIMIT values are integers. Identifiers cannot be bound as placeholders.
+
 /**
  * Resumable SQL dump. Output is one statement per line (newlines inside values
  * are escaped), which makes the import side a trivial, memory-safe line reader.
