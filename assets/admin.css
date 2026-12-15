@@ -1,0 +1,37 @@
+.wpob .wpob-version { color: #646970; margin-left: 6px; }
+.wpob .wpob-body { margin-top: 16px; max-width: 1100px; }
+.wpob .wpob-card { background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 4px 20px 16px; margin-bottom: 16px; }
+.wpob .wpob-card > h2 { margin-top: 14px; }
+.wpob .wpob-inline { margin-right: 14px; }
+.wpob .wpob-block { display: block; margin: 4px 0; }
+.wpob .wpob-sub { margin-top: 2px; font-size: 12px; color: #646970; }
+.wpob .wpob-sub code { font-size: 11px; }
+.wpob .wpob-lead { margin: 4px 0 14px; }
+.wpob .wpob-req { color: #b32d2e; }
+.wpob .wpob-actions .button { margin: 0 2px 2px 0; }
+.wpob .wpob-warnlist { margin-left: 18px; list-style: disc; }
+.wpob .wpob-log { font-size: 12px; line-height: 1.5; white-space: pre; overflow: auto; }
+.wpob .wpob-inline-form { margin-top: 10px; display: flex; gap: 8px; }
+
+.wpob .wpob-badge { display: inline-block; padding: 1px 8px; border-radius: 10px; background: #f0f0f1; color: #50575e; font-size: 11px; line-height: 18px; margin-right: 4px; }
+.wpob .wpob-badge.wpob-ok { background: #d1e7dd; color: #0f5132; }
+.wpob .wpob-badge.wpob-warn-badge { background: #fff3cd; color: #664d03; }
+.wpob .wpob-ok-text { color: #0f5132; }
+.wpob .wpob-err-text { color: #b32d2e; }
+.wpob .wpob-status { margin-left: 8px; }
+
+.wpob .wpob-bar { position: relative; height: 26px; background: #e5e5e5; border-radius: 13px; overflow: hidden; max-width: 640px; }
+.wpob .wpob-bar-fill { height: 100%; background: #2271b1; transition: width .3s ease; }
+.wpob .wpob-bar span { position: absolute; inset: 0; text-align: center; line-height: 26px; font-weight: 600; color: #fff; text-shadow: 0 0 3px rgba(0, 0, 0, .7); }
+
+.wpob .wpob-storage > summary { cursor: pointer; padding: 14px 0 10px; font-size: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.wpob .wpob-storage[open] > summary { border-bottom: 1px solid #f0f0f1; margin-bottom: 10px; }
+.wpob .wpob-help { background: #f6f7f7; border-left: 3px solid #2271b1; padding: 4px 14px; margin: 10px 0; }
+.wpob .wpob-help ol { margin-left: 18px; }
+.wpob .wpob-buttons .button { margin-right: 4px; }
+.wpob .wpob-remote { margin-top: 8px; }
+
+.wpob-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); z-index: 100000; display: flex; align-items: center; justify-content: center; }
+.wpob-modal[hidden] { display: none; }
+.wpob-modal-box { background: #fff; border-radius: 6px; padding: 8px 24px 20px; max-width: 520px; width: calc(100% - 40px); }
+.wpob-warn { background: #fcf0f1; border-left: 4px solid #d63638; padding: 8px 12px; }
