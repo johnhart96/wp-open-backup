@@ -59,18 +59,42 @@ class WPOB_DB_Dumper {
 	 * Perform one unit of work. Returns when $st['done'] is true.
 	 */
 	public static function step( $file, array &$st ) {
-		global $wpdb;
-
 		$fh = fopen( $file, 'c+b' );
 		if ( ! $fh ) {
 			throw new RuntimeException( 'Cannot write ' . $file );
 		}
-		ftruncate( $fh, $st['bytes'] );
-		fseek( $fh, $st['bytes'] );
+		try {
+			$next = $st;
+			if ( ! ftruncate( $fh, $st['bytes'] ) || 0 !== fseek( $fh, $st['bytes'] ) ) {
+				throw new RuntimeException( 'Cannot resume SQL dump.' );
+			}
+			self::write_batch( $fh, $next );
+			if ( ! fflush( $fh ) ) {
+				throw new RuntimeException( 'Cannot flush SQL dump.' );
+			}
+			$next['bytes'] = ftell( $fh );
+			if ( false === $next['bytes'] ) {
+				throw new RuntimeException( 'Cannot read SQL dump position.' );
+			}
+		} finally {
+			fclose( $fh );
+		}
+		// Only checkpoint a fully written batch.
+		$st = $next;
+	}
+
+	private static function write( $fh, $data ) {
+		if ( strlen( $data ) !== fwrite( $fh, $data ) ) {
+			throw new RuntimeException( 'Incomplete write to SQL dump.' );
+		}
+	}
+
+	private static function write_batch( $fh, array &$st ) {
+		global $wpdb;
 
 		if ( 0 === $st['bytes'] && 0 === $st['i'] && ! $st['started'] ) {
 			$charset = $wpdb->charset ? $wpdb->charset : 'utf8mb4';
-			fwrite(
+			self::write(
 				$fh,
 				"-- WP Open Backup SQL dump\n-- Created: " . gmdate( 'c' ) . "\n"
 				. 'SET NAMES ' . $charset . ";\nSET FOREIGN_KEY_CHECKS=0;\nSET UNIQUE_CHECKS=0;\nSET sql_mode='NO_AUTO_VALUE_ON_ZERO';\n"
@@ -78,10 +102,8 @@ class WPOB_DB_Dumper {
 		}
 
 		if ( $st['i'] >= count( $st['tables'] ) ) {
-			fwrite( $fh, "SET FOREIGN_KEY_CHECKS=1;\nSET UNIQUE_CHECKS=1;\n-- End of dump\n" );
-			$st['bytes'] = (int) ftell( $fh );
+			self::write( $fh, "SET FOREIGN_KEY_CHECKS=1;\nSET UNIQUE_CHECKS=1;\n-- End of dump\n" );
 			$st['done']  = true;
-			fclose( $fh );
 			return;
 		}
 
@@ -91,10 +113,9 @@ class WPOB_DB_Dumper {
 		if ( ! $st['started'] ) {
 			$create = $wpdb->get_row( 'SHOW CREATE TABLE ' . $qt, ARRAY_N );
 			if ( ! $create || empty( $create[1] ) ) {
-				fclose( $fh );
 				throw new RuntimeException( 'Cannot read structure of table ' . $table . ': ' . $wpdb->last_error );
 			}
-			fwrite( $fh, 'DROP TABLE IF EXISTS ' . $qt . ";\n" . preg_replace( '/\s*[\r\n]+\s*/', ' ', $create[1] ) . ";\n" );
+			self::write( $fh, 'DROP TABLE IF EXISTS ' . $qt . ";\n" . preg_replace( '/\s*[\r\n]+\s*/', ' ', $create[1] ) . ";\n" );
 
 			$st['cols'] = array();
 			foreach ( (array) $wpdb->get_results( 'SHOW COLUMNS FROM ' . $qt, ARRAY_A ) as $c ) {
@@ -118,7 +139,6 @@ class WPOB_DB_Dumper {
 		}
 		$rows = $wpdb->get_results( 'SELECT * FROM ' . $qt . $order . ' LIMIT ' . (int) $st['offset'] . ',' . self::BATCH_ROWS, ARRAY_N );
 		if ( null === $rows || '' !== $wpdb->last_error ) {
-			fclose( $fh );
 			throw new RuntimeException( 'Query failed on ' . $table . ': ' . $wpdb->last_error );
 		}
 
@@ -127,8 +147,6 @@ class WPOB_DB_Dumper {
 			$st['i']++;
 			$st['started'] = false;
 			$st['offset']  = 0;
-			$st['bytes']   = (int) ftell( $fh );
-			fclose( $fh );
 			return;
 		}
 
@@ -150,18 +168,16 @@ class WPOB_DB_Dumper {
 			}
 			$tuple = '(' . implode( ',', $vals ) . ')';
 			if ( '' !== $stmt && strlen( $stmt ) + strlen( $tuple ) > self::MAX_STMT ) {
-				fwrite( $fh, $stmt . ";\n" );
+				self::write( $fh, $stmt . ";\n" );
 				$stmt = '';
 			}
 			$stmt .= ( '' === $stmt ? $prefix : ',' ) . $tuple;
 		}
 		if ( '' !== $stmt ) {
-			fwrite( $fh, $stmt . ";\n" );
+			self::write( $fh, $stmt . ";\n" );
 		}
 		$st['offset'] += count( $rows );
 		$st['rows']   += count( $rows );
-		$st['bytes']   = (int) ftell( $fh );
-		fclose( $fh );
 	}
 
 	public static function esc( $s ) {
